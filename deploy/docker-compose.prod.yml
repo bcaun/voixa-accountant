@@ -5,7 +5,7 @@ name: voixa-exchange
 
 services:
   db:
-    image: postgres:16
+    image: postgres:19
     restart: unless-stopped
     environment:
       POSTGRES_USER: voixa
@@ -60,7 +60,7 @@ services:
   # Nightly database dump, kept 14 days in the "backups" volume (/var/lib/docker/volumes/voixa-exchange_backups).
   # deploy/backup-offsite.sh copies dumps and files to external storage.
   backup:
-    image: postgres:16
+    image: postgres:19
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
